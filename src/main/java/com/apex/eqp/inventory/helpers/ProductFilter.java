@@ -2,7 +2,6 @@ package com.apex.eqp.inventory.helpers;
 
 import com.apex.eqp.inventory.entities.Product;
 
-import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Set;

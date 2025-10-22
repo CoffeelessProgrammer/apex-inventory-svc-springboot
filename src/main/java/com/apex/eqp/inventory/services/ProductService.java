@@ -30,9 +30,9 @@ public class ProductService {
     }
 
     public Collection<Product> getAllProduct() {
-        ProductFilter filter = new ProductFilter(null);
-
-        return filter.removeRecalledFrom(inventoryRepository.findAll());
+        // ProductFilter filter = new ProductFilter(null);
+        // return filter.removeRecalledFrom(inventoryRepository.findAll());
+        return inventoryRepository.getAllProductsNotRecalled();
     }
 
     public Optional<Product> findById(Integer id) {

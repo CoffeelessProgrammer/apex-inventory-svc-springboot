@@ -1,5 +1,22 @@
 # apex-springboot-inventory
 
+```mermaid
+erDiagram
+    direction LR
+    Product ||--|| RecalledProduct: ""
+    Product {
+        INTEGER id PK
+        TEXT name
+        MONEY price
+        INTEGER quantity
+    }
+    RecalledProduct {
+        INTEGER id PK
+        TEXT name FK
+        BOOLEAN expired
+    }
+```
+
 - Clone the repository (https://github.com/alidadasb/apex-springboot-inventory)
 
 - Setup java 11 and run maven install (for java 8 update pom.xml)
