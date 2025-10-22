@@ -29,13 +29,23 @@ public class ProductService {
         return inventoryRepository.save(product);
     }
 
-    public Collection<Product> getAllProduct() {
-        ProductFilter filter = new ProductFilter(null);
+    public Collection<Product> getAllProducts() {
+        // ProductFilter filter = new ProductFilter(null);
+        // return filter.removeRecalledFrom(inventoryRepository.findAll());
 
-        return filter.removeRecalledFrom(inventoryRepository.findAll());
+        return inventoryRepository.findAll();
     }
 
     public Optional<Product> findById(Integer id) {
         return inventoryRepository.findById(id);
+    }
+
+    public Collection<Product> getAllProductsNoRecallFiltered() {
+        ProductFilter pf = new ProductFilter(recalledProductRepository.getRecalledProductNames());
+        return pf.removeRecalledFrom(inventoryRepository.findAll());
+    }
+
+    public Collection<Product> getAllProductsNoRecallQueried() {
+        return inventoryRepository.getAllNonRecalledProducts();
     }
 }

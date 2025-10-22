@@ -2,7 +2,6 @@ package com.apex.eqp.inventory.helpers;
 
 import com.apex.eqp.inventory.entities.Product;
 
-import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Set;
@@ -17,10 +16,22 @@ public class ProductFilter {
     }
 
     public List<Product> removeRecalledFrom(Collection<Product> allProduct) {
-        return allProduct.stream().filter(ProductFilter::filterByName).collect(Collectors.toList());
+        return allProduct.stream().filter(this::filterByName).collect(Collectors.toList());
     }
 
-    private static boolean filterByName(Product product) {
-        return true;
+    private boolean filterByName(Product product) {
+        return !recalledProducts.contains(product.getName());
+    }
+
+    // Alt. keeping method static via lambda
+
+    public List<Product> removeRecalledFrom2(Collection<Product> allProduct) {
+        return allProduct.stream()
+                .filter(product -> filterByNameStatic(product, recalledProducts))
+                .collect(Collectors.toList());
+    }
+
+    private static boolean filterByNameStatic(Product product, Set<String> recalled) {
+        return !recalled.contains(product.getName());
     }
 }

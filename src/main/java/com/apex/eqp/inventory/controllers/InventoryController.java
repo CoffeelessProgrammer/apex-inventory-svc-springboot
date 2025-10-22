@@ -28,7 +28,7 @@ public class InventoryController {
      */
     @GetMapping
     public ResponseEntity<Collection<Product>> getAllProducts() {
-        return ResponseEntity.ok(productService.getAllProduct());
+        return ResponseEntity.ok(productService.getAllProducts());
     }
 
     @PostMapping
@@ -41,5 +41,15 @@ public class InventoryController {
         Optional<Product> byId = productService.findById(id);
 
         return byId.map(ResponseEntity::ok).orElse(null);
+    }
+
+    @GetMapping("/norecallf")
+    ResponseEntity<Collection<Product>> getAllProductsNoRecallFiltered() {
+        return ResponseEntity.ok(productService.getAllProductsNoRecallFiltered());
+    }
+
+    @GetMapping("/norecallq")
+    ResponseEntity<Collection<Product>> getAllProductsNoRecallQueried() {
+        return ResponseEntity.ok(productService.getAllProductsNoRecallQueried());
     }
 }
